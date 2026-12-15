@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solara P300 · Presse à jus continue pour oranges pelées</title>
+<meta name="description" content="Solara P300 : presse à vis continue pour oranges pelées, environ 300 kg/h. Fonctionnement, caractéristiques techniques, sécurité, matériaux, fabrication et budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15120f);--peach:light-dark(#ffe9d6,#2a1c12);--ink:light-dark(#1d1a17,#f6efe8);--soft:light-dark(#5e5248,#c7b8aa);
+--or:#f2661b;--orl:light-dark(#d9520c,#ff8a47);--line:light-dark(#eadfd5,#3a2f27);--card:light-dark(#fff7f0,#201914);--gr:#1d1a17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.5px;max-width:22ch}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0}
+a{color:var(--orl)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:66ch;margin-top:14px}
+.scroll{overflow-x:auto}
+/* hero */
+#top{background:var(--peach);padding-bottom:0}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+#top h1{font-size:clamp(44px,7vw,92px);font-weight:800;letter-spacing:-2px}
+#top h1 span{display:block;color:var(--or)}
+#top .lead{color:var(--ink);font-size:clamp(18px,1.8vw,21px);margin-top:20px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 0 clamp(28px,4vw,60px)}
+.kpi{background:var(--bg);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font:800 clamp(26px,3vw,36px)/1.05 Sora,sans-serif;color:var(--orl)}
+.kpi span{font-size:14px;color:var(--soft)}
+#top figure{margin:0;align-self:end}
+#top figure img{width:100%;max-height:640px;object-fit:contain;object-position:bottom}
+.note{font-size:13px;color:var(--soft)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:10px 14px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--peach);outline:none}
+/* video */
+#video video{width:100%;border-radius:20px;background:#000;aspect-ratio:16/9;margin-top:26px}
+/* viewer */
+#v{background:var(--gr);color:#f6efe8}
+#v .lead{color:#c9bcb0}
+#viewer{position:relative;height:min(68vh,640px);min-height:360px;margin-top:26px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 60% 35%,#fffaf4 0%,#ffe3c8 60%,#ffc799 100%)}
+#v3d{width:100%;height:100%;display:block;touch-action:none}
+#vload{position:absolute;inset:0;display:grid;place-items:center;color:#5e5248;font-weight:600}
+#modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#modes button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid #4a3f36;background:transparent;color:#f6efe8;cursor:pointer}
+#modes button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+#modes button:focus-visible{outline:3px solid #ffd2b0;outline-offset:2px}
+.hint{font-size:14px;color:#a89a8d;margin-top:10px}
+/* principe */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font:700 18px Sora;display:grid;place-items:center}
+.steps p{color:var(--soft)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+/* dimensionnement */
+#dim{background:var(--peach)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.panel{background:var(--bg);border-radius:20px;padding:22px}
+.big{font:800 clamp(34px,4vw,50px)/1 Sora,sans-serif;color:var(--orl);margin:6px 0 8px}
+.formula{font:500 15px/1.7 Inter;background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* matériaux */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.mat .sw{height:86px;border-radius:16px;margin-bottom:14px}
+.mat p{color:var(--soft);font-size:15px}
+/* coût */
+#cout{background:var(--or);color:#fff}
+#cout h2{color:#fff}
+#cout .lead{color:#fff3ea}
+.total{font:800 clamp(56px,9vw,120px)/1 Sora,sans-serif;margin:18px 0 4px}
+.bars{display:grid;gap:12px;margin-top:30px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:14px;align-items:center}
+.bar .t{font-weight:500;font-size:15px;line-height:1.3}
+.bar .t small{display:block;opacity:.8;font-size:13px;font-weight:400}
+.bar .track{height:26px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.bar .fill{height:100%;background:#fff;border-radius:8px}
+.bar .fill.est{background:repeating-linear-gradient(-45deg,#fff 0 8px,#ffe1cc 8px 14px)}
+.bar .v{font:700 18px Sora;text-align:right;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;background:#fff;vertical-align:middle;margin-right:6px}
+.legend i.est{background:repeating-linear-gradient(-45deg,#fff 0 5px,#ffe1cc 5px 9px)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.gal figure{background:var(--peach);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:contain}
+/* étapes */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.road div{border-top:4px solid var(--or);padding-top:14px}
+.road b{font:700 15px Sora;color:var(--orl)}
+.road p{color:var(--soft);font-size:15px;margin-top:4px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.files code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+#src ol{padding-left:20px;margin:20px 0 0;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+#src a{overflow-wrap:anywhere}
+#securite .panel{background:var(--card)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){#top .wrap,.two{grid-template-columns:minmax(0,1fr)}#top figure img{max-height:420px}.grid3,.mats,.road,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}nav.scroll{position:static}}
+@media(max-width:560px){.grid3,.mats,.road,.gal{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="top" class="band">
+  <div class="wrap">
+    <div>
+      <h1>Solara <span>P300</span></h1>
+      <p class="lead">Presse à vis continue pour oranges pelées. Elle sépare en un seul passage le jus et la pulpe, à un débit nominal d’environ 300 kg/h, avec un motoréducteur-frein de 1,1 kW. Sa construction en inox alimentaire et en tôlerie standard permet une fabrication en atelier de chaudronnerie, sans moule ni fonderie.</p>
+      <div class="kpis">
+        <div class="kpi"><b>≈ 300 kg/h</b><span>débit nominal d’oranges pelées</span></div>
+        <div class="kpi"><b>38 / min</b><span>oranges traitées, une toutes les 1,6 s</span></div>
+        <div class="kpi"><b>1,1 kW</b><span>motoréducteur-frein et variateur</span></div>
+        <div class="kpi"><b>≈ 0,99 m</b><span>entre l’ouverture et la vis (850 mm exigés)</span></div>
+      </div>
+    </div>
+    <figure><img src="img/hero.webp" alt="Solara P300 en fonctionnement : plateau de chargement et goulotte inclinée, presse à vis inox sur une carrosserie orange, jus versé dans un pichet et pulpe évacuée dans un bac" width="1200" height="1156"></figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#video">Démonstration</a><a href="#v">Modèle 3D</a><a href="#principe">Fonctionnement</a><a href="#dim">Caractéristiques</a><a href="#securite">Sécurité</a><a href="#materiaux">Matériaux</a><a href="#fab">Fabrication</a><a href="#cout">Budget</a><a href="#vues">Vues</a><a href="#suite">Projet</a><a href="#src">Références</a>
+</nav>
+
+<section id="video" class="band" style="background:var(--peach)"><div class="wrap">
+  <h2>La machine en fonctionnement</h2>
+  <p class="lead">Présentation des composants en vue éclatée, coupe de la vis, puis fonctionnement au rythme nominal d’une orange toutes les 1,6 s.</p>
+  <video src="demo.mp4" poster="img/poster.webp" controls playsinline preload="metadata"></video>
+</div></section>
+
+<section id="v" class="band"><div class="wrap">
+  <h2>Modèle 3D interactif</h2>
+  <p class="lead">Faites pivoter la machine, zoomez et passez d’une vue à l’autre : en fonctionnement, assemblée, éclatée ou en coupe.</p>
+  <div id="viewer"><canvas id="v3d" aria-label="Modèle 3D interactif de la presse"></canvas><div id="vload">Chargement du modèle 3D…</div></div>
+  <div id="modes" role="group" aria-label="Vue du modèle">
+    <button id="m-marche" data-m="marche" aria-pressed="true">En fonctionnement</button>
+    <button id="m-assemblee" data-m="assemblee" aria-pressed="false">Assemblée</button>
+    <button id="m-eclatee" data-m="eclatee" aria-pressed="false">Éclatée</button>
+    <button id="m-coupe" data-m="coupe" aria-pressed="false">En coupe</button>
+  </div>
+  <p class="hint">Glisser pour pivoter · pincer ou molette pour zoomer · deux doigts pour déplacer.</p>
+</div></section>
+
+<section id="principe" class="band"><div class="wrap">
+  <h2>Fonctionnement</h2>
+  <p class="lead">Les oranges étant déjà pelées, la machine se concentre sur deux opérations : presser le fruit et séparer le jus des fibres. Elle reprend le principe des extracteurs de jus à vis industriels.</p>
+  <div class="two">
+    <ol class="steps">
+      <li><div><h3>Chargement</h3><p>L’opérateur verse les oranges sur le plateau, à 1,33 m du sol. Elles roulent une à une dans la goulotte inclinée jusqu’au col d’alimentation.</p></div></li>
+      <li><div><h3>Découpe</h3><p>Au bas du col, chaque spire de la vis pousse le fruit contre un couteau fixe en inox trempé, qui le tranche avant son entrée dans le canal de la vis.</p></div></li>
+      <li><div><h3>Compression</h3><p>Le pas de la vis passe de 120 à 90 puis 50 mm, et son noyau s’élargit de Ø 40 à Ø 72 mm. Le volume disponible diminue progressivement et presse la pulpe.</p></div></li>
+      <li><div><h3>Filtration</h3><p>Le jus traverse le tamis inox perforé à 0,8 mm et s’écoule dans l’auge, inclinée de 3° vers le bec verseur.</p></div></li>
+      <li><div><h3>Évacuation</h3><p>La pulpe sort entre l’alésage et un cône de contre-pression réglable, sous carter verrouillé, puis glisse vers le bac. Une butée garantit un passage minimal de 5 mm.</p></div></li>
+    </ol>
+    <figure><img src="img/coupe.webp" alt="Vue en coupe : goulotte et col d’alimentation, motoréducteur vertical, palier de butée, vis à pas décroissant dans le tamis, auge inclinée, cône de sortie" width="1859" height="1261"><figcaption>Vue en coupe : goulotte, motoréducteur, palier de butée, vis, tamis, auge et cône de sortie.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="dim" class="band" style="background:var(--peach)"><div class="wrap">
+  <h2>Caractéristiques techniques</h2>
+  <p class="lead">Le dimensionnement découle de la géométrie de la vis et du calibre des oranges. Les valeurs de débit, de couple et de rendement en jus seront confirmées lors des essais du prototype.</p>
+  <div class="grid3">
+    <div class="panel"><h3>Débit nominal</h3><div class="big">≈ 300 kg/h</div>
+      <div class="formula">300 kg/h ÷ 131 g = 2 290 oranges/h<br>≈ 38 oranges/min, une toutes les 1,6 s<br>à 70 tr/min : une orange tous les 1,8 tours</div>
+      <p class="note" style="margin-top:10px">Masse de référence : 131 g pour une orange de 2 5/8" (USDA). Chaque spire d’alimentation offre 1,2 L par tour : la vis travaille remplie à environ 6 %, avec une large réserve de capacité.</p></div>
+    <div class="panel"><h3>Entraînement</h3><div class="big">1,1 kW</div>
+      <p class="note">Motoréducteur roue-vis 1:20 avec frein, soit environ 70 tr/min. Le variateur règle la vitesse de 40 à 90 tr/min, assure le démarrage progressif et limite le courant en cas de bourrage. Couple de conception : environ 120 N·m. À titre de comparaison, un extracteur à vis du marché affiche 500 kg/h pour 1,5 kW installés.</p></div>
+    <div class="panel"><h3>Taux de compression</h3><div class="big">≈ 2,5</div>
+      <div class="formula">[(120² − 40²) · 90] ÷ [(120² − 72²) · 50] ≈ 2,5<br>(3,3 depuis la zone d’alimentation)</div>
+      <p class="note" style="margin-top:10px">Une compression modérée, ajustable par le cône de sortie. L’industrie des agrumes extrait le jus à basse pression pour éviter l’amertume de l’albédo et l’écrasement des pépins.</p></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3>Cotes principales</h3>
+    <table class="stack">
+      <thead><tr><th>Élément</th><th>Cote</th><th>Réalisation</th></tr></thead>
+      <tbody>
+        <tr><td>Encombrement (L × P × H)</td><td>1 720 × 630 × 1 400 mm</td><td>bac à pulpe non compris</td></tr>
+        <tr><td>Hauteur de chargement</td><td>1 330 mm</td><td>ouverture de la goulotte, au ras du plateau</td></tr>
+        <tr><td>Axe de vis au sol</td><td>680 mm</td><td>—</td></tr>
+        <tr><td>Vis sans fin</td><td>Ø 120 mm, noyau 602 mm, filet 590 mm</td><td>tube inox et spires formées à froid soudées</td></tr>
+        <tr><td>Pas de la vis</td><td>120 → 90 → 50 mm</td><td>—</td></tr>
+        <tr><td>Noyau conique</td><td>Ø 40 → 72 mm</td><td>inox 304</td></tr>
+        <tr><td>Fourreau et tamis</td><td>alésage Ø 124 mm, tamis de 400 mm, trous de 0,8 mm</td><td>tôle perforée roulée sur cage support</td></tr>
+        <tr><td>Col d’alimentation</td><td>200 × 110 mm, couteau fixe</td><td>tôle inox pliée, lame inox trempée</td></tr>
+        <tr><td>Goulotte</td><td>110 × 110 mm intérieur, parois de 950 mm, inclinaison 35°</td><td>tôle inox pliée et soudée</td></tr>
+        <tr><td>Auge de jus</td><td>Ø intérieur 190 mm, pente de 3°</td><td>tôle inox roulée</td></tr>
+        <tr><td>Cône de sortie</td><td>Ø 72 → 160 mm, demi-angle 60°, jeu minimal 5 mm</td><td>inox tourné</td></tr>
+        <tr><td>Alimentation électrique</td><td>230 V monophasé</td><td>variateur à sortie triphasée</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="securite" class="band"><div class="wrap">
+  <h2>Sécurité de l’opérateur</h2>
+  <p class="lead">Une vis en rotation présente un risque d’écrasement. Une grille anti-main de 40 mm bloquerait les oranges (64 à 90 mm) : la protection repose donc sur la distance entre l’ouverture et la vis, complétée par des carters verrouillés.</p>
+  <div class="grid3">
+    <div class="panel"><h3>Goulotte longue</h3><div class="big">≈ 0,99 m</div><p class="note">Entre l’ouverture de 110 mm et le sommet des filets : 950 mm de goulotte, plus le col. La norme ISO 13857 (tableau 4) exige au moins 850 mm pour une ouverture de 40 à 120 mm.</p></div>
+    <div class="panel"><h3>Carters verrouillés et frein</h3><div class="big">0 tr/min</div><p class="note">Le couvercle de la vis et le carter de sortie sont équipés d’interrupteurs de sécurité. Leur ouverture coupe le moteur et serre le frein du motoréducteur. Le cône se règle machine à l’arrêt.</p></div>
+    <div class="panel"><h3>Commandes</h3><div class="big">IP65</div><p class="note">Arrêt d’urgence (coup-de-poing rouge sur fond jaune), absence de redémarrage automatique après une coupure de courant, limitation de courant par le variateur. Coffret étanche, compatible avec le lavage.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">La machine est conçue pour le règlement Machines (UE) 2023/1230, applicable à partir du 20 janvier 2027, et pour la norme EN 1672-2 relative à l’hygiène des machines alimentaires. L’analyse de risques et le dossier technique accompagnent la mise sur le marché.</p>
+</div></section>
+
+<section id="materiaux" class="band" style="background:var(--peach)"><div class="wrap">
+  <h2>Matériaux et hygiène</h2>
+  <p class="lead">Toutes les pièces en contact avec le produit sont en inox ou en plastique alimentaire, conformément au règlement (CE) 1935/2004. Les autres pièces sont en acier peint, plus économique.</p>
+  <div class="mats">
+    <div class="mat"><div class="sw" style="background:linear-gradient(135deg,#eef1f3,#aeb4ba)"></div><h3>Inox 304</h3><p>Vis, tamis, fourreau, goulotte, auge et cône. L’acide citrique n’attaque pas l’inox aux concentrations d’un jus. En cas de nettoyage avec un produit chloré, un rinçage soigné s’impose, ou l’inox 316 peut être retenu.</p></div>
+    <div class="mat"><div class="sw" style="background:linear-gradient(135deg,#ffffff,#d9ecf7)"></div><h3>Copolyester transparent</h3><p>Couvercle, carter de sortie et pichet. Ce matériau (Tritan) équipe des presse-agrumes du commerce. Son fabricant le déclare sans bisphénol.</p></div>
+    <div class="mat"><div class="sw" style="background:linear-gradient(135deg,#ff8a47,#d9520c)"></div><h3>Acier peint époxy</h3><p>Carrosserie, capot et poteau. L’acier au carbone peint coûte généralement 30 à 70 % de moins que l’inox à l’achat.</p></div>
+    <div class="mat"><div class="sw" style="background:linear-gradient(135deg,#3a3d42,#16181b)"></div><h3>Pièces d’usure</h3><p>Bague en UHMW-PE, joint à lèvre en EPDM ou FKM de qualité alimentaire, graisse alimentaire NSF H1. Toutes sont disponibles sur catalogue.</p></div>
+  </div>
+</div></section>
+
+<section id="fab" class="band"><div class="wrap">
+  <h2>Fabrication</h2>
+  <p class="lead">Aucune pièce ne nécessite de fonderie ni de moule. L’ensemble est réalisé en découpe laser, pliage, roulage et soudure, ou provient de catalogues fournisseurs.</p>
+  <div class="scroll" style="margin-top:24px"><table class="stack">
+    <thead><tr><th>Pièce</th><th>Procédé</th><th>Point de contrôle</th></tr></thead>
+    <tbody>
+      <tr><td>Vis</td><td>Tube inox Ø 40, cône rapporté, spires formées à froid et soudées</td><td>Rectitude : le jeu avec le tamis est de 2 mm</td></tr>
+      <tr><td>Tamis</td><td>Tôle perforée de 0,8 mm roulée, soudée sur une cage de 5 anneaux et 6 barres</td><td>Démontable pour le nettoyage</td></tr>
+      <tr><td>Fourreau, col, auge</td><td>Tôle inox roulée ou pliée, soudures TIG meulées côté produit</td><td>Aucun angle vif ni zone de rétention</td></tr>
+      <tr><td>Goulotte et plateau</td><td>Tôle inox de 1,5 mm pliée en U, fermée par soudure</td><td>110 mm intérieur, 950 mm sur chaque paroi</td></tr>
+      <tr><td>Couteau du col</td><td>Lame inox trempée vissée, affûtée en biseau</td><td>Démontable pour l’affûtage</td></tr>
+      <tr><td>Croisillon, cône, douille</td><td>Découpe laser et tournage</td><td>Butée réglée à 5 mm de jeu</td></tr>
+      <tr><td>Châssis et carrosserie</td><td>Tube carré de 40 mm et tôle d’acier pliée, peinture époxy</td><td>Pieds réglables pour la mise à niveau</td></tr>
+      <tr><td>Motoréducteur-frein, variateur, sécurités</td><td>Composants du commerce</td><td>Câblage réalisé par un électricien ; ventilation du moteur dégagée</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="cout" class="band"><div class="wrap">
+  <h2>Budget matières</h2>
+  <p class="lead">Coût des matières et composants pour un exemplaire, hors taxes, hors main-d’œuvre, transport et mise en service. Les prix en livres sterling sont convertis à 1 £ = 1,20 €.</p>
+  <div class="total">≈ 2 700 € HT</div>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i></i>Prix catalogue fournisseur</span><span><i class="est"></i>Estimation, à confirmer par devis</span></div>
+</div></section>
+
+<section id="vues" class="band"><div class="wrap">
+  <h2>Vues de la machine</h2>
+  <div class="gal">
+    <figure><img src="img/eclate.webp" alt="Vue éclatée : goulotte, couvercle, vis, tamis, cône et capot écartés du châssis"><figcaption>Vue éclatée</figcaption></figure>
+    <figure><img src="img/face.webp" alt="Vue de face de la machine avec plateau de chargement et goulotte"><figcaption>Face avant et commandes</figcaption></figure>
+    <figure><img src="img/arriere.webp" alt="Vue arrière trois quarts de la machine"><figcaption>Arrière, côté sortie de pulpe</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="suite" class="band" style="background:var(--peach)"><div class="wrap">
+  <h2>Déroulement du projet</h2>
+  <div class="road">
+    <div><b>1. Chiffrage</b><p>Devis de la vis, du tamis et de la tôlerie inox auprès d’un atelier de chaudronnerie, sur la base des fichiers de CAO.</p></div>
+    <div><b>2. Prototype et essais</b><p>Mesure du débit, du rendement en jus, du couple et du temps d’arrêt sur les oranges du client.</p></div>
+    <div><b>3. Mise au point</b><p>Réglage de la vitesse, du cône et du pas de sortie selon la qualité de jus recherchée.</p></div>
+    <div><b>4. Conformité</b><p>Analyse de risques, dossier technique, déclaration CE et déclarations de conformité des matériaux.</p></div>
+  </div>
+  <p class="lead" style="margin-top:30px">Fichiers de CAO disponibles (en millimètres) : assemblage complet et chaque sous-ensemble, aux formats STL et OBJ.</p>
+</div></section>
+
+<section id="src" class="band"><div class="wrap">
+  <h2>Références</h2>
+  <ol>
+    <li>Motoréducteur-frein TEC 1,1 kW triphasé IE3, roue-vis 20:1 : <a href="https://bepltd.com/products/tec-worm-gearmotor-1-1kw-3-phase-4-pole-90s-frame-ie3-brake-at-20-to-1-ratio">bepltd.com</a></li>
+    <li>Variateur Invertek Optidrive E3 IP66, 230 V monophasé, 7 A : <a href="https://www.yesss.co.uk/1-5kw-2hp-outdoor-switched-variable-frequency-drive-with-emc-filter-7a-240v-ip66-optidrive-e3-series">yesss.co.uk</a></li>
+    <li>Extracteurs de jus à vis (500 kg/h pour 1,5 kW ; tamis de 0,5 à 0,6 mm) : <a href="https://zzhento.en.made-in-china.com/share/WXyQiNzUAHVc/China-High-Output-Fruit-Juice-Machine-For-Sale.html">fiche fabricant</a> et <a href="https://www.directindustry.com/prod/topcla-food-machinery-co-ltd/product-4621697-2845832.html">directindustry.com</a></li>
+    <li>Calibre minimal des oranges (64 mm) : <a href="https://www.law.cornell.edu/cfr/text/7/905.306">7 CFR 905.306</a> ; masse d’une orange de 2 5/8" (131 g) : <a href="https://snaped.fns.usda.gov/resources/nutrition-education-materials/seasonal-produce-guide/oranges">USDA SNAP-Ed</a></li>
+    <li>Mécanismes de compression d’une presse à vis : <a href="https://vincentcorp.com/content/compressive-mechanisms-in-a-screw-press">vincentcorp.com</a></li>
+    <li>Extraction des agrumes à basse pression : <a href="https://patents.google.com/patent/US5049402">brevet US5049402</a> ; tamis de finisseurs d’agrumes : <a href="https://patents.google.com/patent/US10342245">brevet US10342245</a></li>
+    <li>Découpe du fruit en amont de la vis : <a href="https://patents.google.com/patent/US9675101">brevet US9675101</a></li>
+    <li>Freinage des réducteurs roue-vis : <a href="https://www.machinedesign.com/mechanical-drives/self-locking-worm-gears-fact-or-fiction">Machine Design</a></li>
+    <li>Distances de sécurité ISO 13857 : <a href="https://www.troax.com/app/uploads/Brochure-Safety-Guide_EN.pdf">guide Troax</a> et <a href="https://medien.bgetem.de/medienportal/artikel/UzA0NC1F/@@download/download">BG ETEM</a></li>
+    <li>Règlement Machines (UE) 2023/1230 : <a href="https://www.tuev-nord.de/en/services/audit-and-expertise/product-certification/machinery-regulation/">TÜV NORD</a></li>
+    <li>Règlement (CE) 1935/2004 : <a href="https://food.ec.europa.eu/food-safety/chemical-safety/food-contact-materials_en">Commission européenne</a></li>
+    <li>Inox et acides alimentaires : <a href="https://assda.asn.au/blog/215-use-of-stainless-seel-in-the-wine-industry">ASSDA</a> ; Tritan : <a href="https://www.eastman.com/en/products/brands/tritan/about/faqs">Eastman</a></li>
+    <li>Acier peint et inox : <a href="https://www.mwalloys.com/powder-coated-steel-vs-stainless-steel/">mwalloys.com</a> ; cours GBP/EUR : <a href="https://www.poundsterlinglive.com/data/currencies/gbp-pairs/GBPEUR-exchange-rate/history/2026">poundsterlinglive.com</a></li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="wrap">Solara P300 · Presse à jus continue pour oranges pelées · Dossier technique, décembre 2026</div></footer>
+
+<script>
+{
+  const bom = [
+    ['Motoréducteur-frein 1,1 kW 1:20', 'TEC triphasé IE3 avec frein', 733, 0],
+    ['Tôlerie inox 304', 'fourreau, col, goulotte, plateau, auge, bec, cône, entonnoir', 450, 1],
+    ['Variateur IP66 230 V', 'Invertek Optidrive E3, 7 A', 395, 1],
+    ['Vis sans fin et couteau', 'tube inox, spires formées à froid, lame trempée', 270, 1],
+    ['Châssis, carrosserie, poteau', 'acier peint époxy', 200, 1],
+    ['Sécurités et commande', 'arrêt d’urgence, 2 interrupteurs de carter, relais', 190, 1],
+    ['Tamis 0,8 mm et cage', 'tôle perforée inox', 150, 1],
+    ['Palier de butée, bague, joints', 'roulement 51107, UHMW, FKM', 120, 1],
+    ['Couvercle et carter de sortie', 'copolyester alimentaire', 100, 1],
+    ['Pieds, visserie, molettes, volant', 'inox et standard', 60, 1],
+    ['Bac à pulpe et pichet', '', 30, 1],
+  ];
+  const max = Math.max(...bom.map((b) => b[2]));
+  document.getElementById('bars').innerHTML = bom.map(([t, s, v, e]) =>
+    `<div class="bar"><div class="t">${t}${s ? `<small>${s}</small>` : ''}</div><div class="track"><div class="fill${e ? ' est' : ''}" style="width:${(v / max) * 100}%"></div></div><div class="v">${v} €</div></div>`).join('');
+}
+</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
